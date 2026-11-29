@@ -20,7 +20,8 @@ def cmd_run(args):
     forwarder = LogForwarder(config)
 
     from ndr_sensor.health import start_health_server
-    start_health_server(forwarder, port=getattr(args, "health_port", 9100))
+    health_host = getattr(args, "health_host", "0.0.0.0")
+    start_health_server(forwarder, host=health_host, port=getattr(args, "health_port", 9100))
 
     forwarder.run_loop(poll_interval=args.poll_interval)
 
@@ -149,6 +150,7 @@ def main():
 
     run_p = subparsers.add_parser("run", help="Start log forwarder", parents=[common_parser])
     run_p.add_argument("--poll-interval", type=float, default=0.5, help="Polling interval in seconds")
+    run_p.add_argument("--health-host", default="0.0.0.0", help="Health/metrics endpoint host binding (default: 0.0.0.0)")
     run_p.add_argument("--health-port", type=int, default=9100, help="Health endpoint port")
 
     subparsers.add_parser("test-config", help="Validate configuration", parents=[common_parser])
