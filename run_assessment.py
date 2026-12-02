@@ -100,6 +100,7 @@ def main():
     parser.add_argument("-d", "--data", default="data/apexfin_assessment.json", help="Path to assessment JSON")
     parser.add_argument("--serve", action="store_true", help="Launch interactive web dashboard")
     parser.add_argument("--port", type=int, default=8081, help="Web dashboard port (default: 8081)")
+    parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1; use 0.0.0.0 to expose it)")
     args = parser.parse_args()
 
     analyzer = GRCAnalyzer(assessment_file=args.data)
@@ -116,9 +117,9 @@ def main():
     console.print("  • [underline cyan]reports/assessment_summary.json[/underline cyan] (Raw Assessment Data)")
 
     if args.serve:
-        console.print(f"\n[bold cyan]Starting Interactive GRC Dashboard on http://0.0.0.0:{args.port}...[/bold cyan]")
+        console.print(f"\n[bold cyan]Starting Interactive GRC Dashboard on http://{args.host}:{args.port}...[/bold cyan]")
         app = create_app(analyzer)
-        uvicorn.run(app, host="0.0.0.0", port=args.port, log_level="warning")
+        uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 
 if __name__ == "__main__":
     main()
