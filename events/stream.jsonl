@@ -1,0 +1,6 @@
+{"ts":"2026-12-04T08:00:00Z","event_type":"netflow","src_ip":"10.0.0.15","dst_ip":"93.184.216.34","domain":"example.com","note":"normal web browsing"}
+{"ts":"2026-12-04T08:01:00Z","event_type":"dns","src_ip":"10.0.0.15","dns_query":"updates.allowed.corp","note":"software update check"}
+{"ts":"2026-12-04T08:02:00Z","event_type":"netflow","src_ip":"10.0.0.22","dst_ip":"203.0.113.66","note":"beacon every 60s"}
+{"ts":"2026-12-04T08:03:00Z","event_type":"dns","src_ip":"10.0.0.22","dns_query":"exfil.badguy.example","note":"long TXT queries"}
+{"ts":"2026-12-04T08:04:00Z","event_type":"file","src_ip":"10.0.0.22","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","note":"written to %TEMP%"}
+{"ts":"2026-12-04T08:05:00Z","event_type":"file","src_ip":"10.0.0.15","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","note":"benign installer"}
