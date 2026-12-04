@@ -1,0 +1,46 @@
+# effigy detection rules. Each rule is matched (regex) against the strace
+# syscall trace produced while a technique runs. attack_id ties the rule to the
+# technique it is meant to catch; the scorer confirms the right rule fires on the
+# right technique and that none fire on benign activity.
+rules:
+  - id: eff-create-account
+    name: Local account creation
+    attack_id: T1136.001
+    technique: Create Account
+    pattern: 'execve\("[^"]*/useradd"'
+    description: useradd invoked to add a local account.
+
+  - id: eff-cron-persist
+    name: Cron persistence via /etc/cron.d
+    attack_id: T1053.003
+    technique: Scheduled Task/Job - Cron
+    pattern: 'openat\([^)]*"/etc/cron\.d/[^"]+"[^)]*O_(WRONLY|CREAT)'
+    description: A file was written under /etc/cron.d.
+
+  - id: eff-obfuscated-shell
+    name: Base64-obfuscated shell execution
+    attack_id: T1059.004
+    technique: Unix Shell
+    pattern: 'execve\("[^"]*/base64", \["base64", "-d"'
+    description: base64 -d used to decode a payload before execution.
+
+  - id: eff-setuid
+    name: Setuid bit set on a copied shell
+    attack_id: T1548.001
+    technique: Setuid/Setgid
+    pattern: 'execve\("[^"]*/chmod", \["chmod", "u\+s"'
+    description: chmod u+s applied to a binary (privilege retention).
+
+  - id: eff-clear-logs
+    name: Linux auth log cleared
+    attack_id: T1070.002
+    technique: Clear Linux System Logs
+    pattern: 'openat\([^)]*"/var/log/auth\.log"[^)]*O_TRUNC'
+    description: /var/log/auth.log truncated.
+
+  - id: eff-sudoers
+    name: Passwordless sudo rule planted
+    attack_id: T1548.003
+    technique: Sudo and Sudo Caching
+    pattern: 'openat\([^)]*"/etc/sudoers\.d/[^"]+"[^)]*O_(WRONLY|CREAT)'
+    description: A rule was written under /etc/sudoers.d.
