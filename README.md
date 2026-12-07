@@ -3,7 +3,10 @@
 Scores an organisation against NIST CSF 2.0 from a JSON file of assessed
 subcategories, ranks the gaps by likelihood × impact, and writes the documents
 an assessment ends with: an executive briefing, a costed remediation roadmap
-(POA&M) and an ISO 27001 / DORA crosswalk.
+(POA&M) and an ISO 27001 / DORA crosswalk. With `--evidence`, it reads the
+other tools' scan output and files each finding under the CSF subcategory it
+bears on, so a subcategory's rating is backed by real findings instead of a
+self-assessment alone.
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -35,6 +38,35 @@ subcategories each they describe this sample, not the whole function.
 
 CI regenerates `reports/` and fails if anything differs from what is
 committed, so the published documents always match the engine and data.
+
+## Evidence from the other tools
+
+A questionnaire records what an organisation says about itself. Point
+`--evidence` at a directory of the other tools' output and the assessment also
+reports what their scanners actually found, mapped to CSF subcategories:
+
+```bash
+./run_assessment.py --evidence sample_evidence
+```
+
+| Tool | Output read | CSF subcategory | Why |
+|---|---|---|---|
+| cloudpath | escalation paths + hygiene findings | PR.AA-01 | an identity that can reach admin is a credential/access-right failure |
+| revenant | AD audit findings | PR.AA-01 | Kerberoast/AS-REP/ACL/DCSync/privilege are identity weaknesses |
+| revenant | `ldap_signing_not_enforced` | PR.DS-01 | unsigned binds leave auth traffic unprotected in transit |
+| appsec-gates | SARIF results | ID.RA-01 | each is an identified software vulnerability |
+| llm-redteam | probes that bypassed the guardrails | ID.RA-01 | an identified vulnerability of the AI application |
+| agent-breaker | attacks that succeeded | ID.RA-01 | an identified vulnerability of the AI application |
+
+A subcategory with open findings against it cannot be read above Tier 1 on the
+strength of the questionnaire, so the report shows both the self-rated tier and
+the **substantiated** one. The mappings are this tool's auditor judgement (in
+`engine/evidence.py`), not an official NIST crosswalk; findings against
+subcategories the questionnaire does not cover are listed as gaps to add next
+time. Files it does not recognise are skipped. `sample_evidence/` holds one
+real-shaped output per tool; `pytest` checks the parsing and mapping.
+
+The extra deliverable is `reports/Evidence_Backed_Findings.md`.
 
 ## Assess your own organisation
 
@@ -74,7 +106,9 @@ python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 
 ./run_assessment.py                   # terminal summary and reports/
+./run_assessment.py --evidence sample_evidence   # also map tool findings to CSF
 ./run_assessment.py --serve           # dashboard on 127.0.0.1:8081
+pytest                                # evidence parsing and mapping tests
 ```
 
 ## What it produces
@@ -85,6 +119,7 @@ pip install -r requirements.txt
 | `reports/POAM_Remediation_Roadmap.md` | engineering: actions grouped by owner and quarter, with costs |
 | `reports/Compliance_Crosswalk.md` | auditors: each subcategory mapped to ISO 27001:2022 and DORA |
 | `reports/assessment_summary.json` | anything downstream |
+| `reports/Evidence_Backed_Findings.md` | with `--evidence`: tool findings mapped to CSF subcategories |
 
 `policies/` has three policies written for the example's top gaps: access
 control and identity (PR.AA), incident response with DORA reporting deadlines
@@ -95,11 +130,14 @@ control and identity (PR.AA), incident response with DORA reporting deadlines
 ```
 run_assessment.py      CLI and dashboard server
 engine/analyzer.py     function scores, risk ranking, roadmap grouping
+engine/evidence.py     parse tool output, map findings to CSF subcategories
 engine/reporter.py     Markdown and JSON documents
 data/                  the example assessment and the six CSF 2.0 functions
+sample_evidence/       one real-shaped output per tool, for --evidence and tests
 policies/              policies for the example's top gaps
 reports/               generated documents
 static/index.html      dashboard
+tests/                 evidence parsing and mapping tests
 ```
 
 ## Author

@@ -102,7 +102,10 @@
       "compliance": {
         "iso27001": "A.5.15, A.5.17",
         "dora": "Article 9"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.0
     },
     {
       "function_id": "RS",
@@ -126,7 +129,10 @@
       "compliance": {
         "iso27001": "A.5.24",
         "dora": "Article 11, 19"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 1.5
     },
     {
       "function_id": "GV",
@@ -150,7 +156,10 @@
       "compliance": {
         "iso27001": "A.5.19",
         "dora": "Article 28"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 1.5
     },
     {
       "function_id": "ID",
@@ -174,7 +183,10 @@
       "compliance": {
         "iso27001": "A.8.8",
         "dora": "Article 24"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.5
     },
     {
       "function_id": "DE",
@@ -198,7 +210,10 @@
       "compliance": {
         "iso27001": "A.8.16",
         "dora": "Article 10"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.0
     },
     {
       "function_id": "RC",
@@ -222,7 +237,10 @@
       "compliance": {
         "iso27001": "A.8.14",
         "dora": "Article 12"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.5
     },
     {
       "function_id": "ID",
@@ -246,7 +264,10 @@
       "compliance": {
         "iso27001": "A.8.1",
         "dora": "Article 8"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.0
     },
     {
       "function_id": "PR",
@@ -270,7 +291,10 @@
       "compliance": {
         "iso27001": "A.8.24",
         "dora": "Article 9"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 3.0
     },
     {
       "function_id": "GV",
@@ -294,7 +318,10 @@
       "compliance": {
         "iso27001": "Clause 4.1",
         "dora": "Article 5"
-      }
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.5
     }
   ]
 }

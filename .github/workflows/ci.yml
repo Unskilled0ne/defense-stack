@@ -17,8 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pytest
+      - name: Unit tests (evidence mapping)
+        run: pytest -q
       - name: Run the assessment end to end
         run: python run_assessment.py
       - name: Reports match the committed ones
         run: git diff --exit-code -- reports/
+      - name: Evidence ingestion runs end to end
+        run: |
+          python run_assessment.py --evidence sample_evidence --reports /tmp/ev
+          test -f /tmp/ev/Evidence_Backed_Findings.md

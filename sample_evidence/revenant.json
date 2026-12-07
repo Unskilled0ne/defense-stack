@@ -1,0 +1,9 @@
+{
+  "domain": "GRAVELORD.LAB",
+  "finding_count": 3,
+  "findings": [
+    {"check": "kerberoastable", "severity": "high", "title": "User account with a Service Principal Name (Kerberoastable)", "principal": "svc_sql"},
+    {"check": "dcsync", "severity": "critical", "title": "DCSync replication rights granted to a non-DC principal", "principal": "quelana"},
+    {"check": "ldap_signing_not_enforced", "severity": "high", "title": "LDAP signing not enforced (plaintext simple bind accepted)", "principal": "(directory)"}
+  ]
+}
