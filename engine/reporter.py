@@ -12,7 +12,61 @@ class GRCReporter:
         self.generate_executive_briefing(analysis)
         self.generate_poam_roadmap(analysis)
         self.generate_compliance_crosswalk(analysis)
+        if "evidence" in analysis:
+            self.generate_evidence_report(analysis)
         self.generate_json_summary(analysis)
+
+    def generate_evidence_report(self, analysis: Dict[str, Any]) -> str:
+        """Tool findings filed under the CSF subcategory they bear on, and the
+        subcategories whose self-rated tier the live findings override."""
+        ev = analysis["evidence"]
+        subs = {s["id"]: s for s in analysis["ranked_risks"]}
+        md = f"""# Evidence-Backed Findings
+**Framework:** NIST CSF 2.0 | **Organization:** {analysis['organization']['name']}
+
+{ev['total_observations']} observation(s) ingested from {len(ev['by_tool'])} tool(s)
+({', '.join(f"{t}: {n}" for t, n in sorted(ev['by_tool'].items()))}); """
+        md += f"{ev['weaknesses']} are open weaknesses.\n\n"
+        md += ("These are real scanner outputs mapped to CSF subcategories by this "
+               "tool's auditor judgement (see `engine/evidence.py`), not an official "
+               "NIST crosswalk.\n\n")
+
+        md += "## Subcategories with live findings\n\n"
+        md += "| Subcategory | Title | Self-rated tier | Substantiated tier | Live findings |\n"
+        md += "| :--- | :--- | :---: | :---: | :---: |\n"
+        any_flagged = False
+        for sub_id in sorted(ev["by_subcategory"]):
+            s = subs.get(sub_id)
+            if not s or not s["live_findings"]:
+                continue
+            any_flagged = True
+            md += (f"| `{sub_id}` | {s['title']} | {s['current_tier']} | "
+                   f"**{s['substantiated_tier']}** | {s['live_findings']} |\n")
+        if not any_flagged:
+            md += "| _none_ | | | | |\n"
+
+        md += "\n## Observations\n\n"
+        md += "| Subcategory | Tool | Rule | Severity | Kind | Finding |\n"
+        md += "| :--- | :--- | :--- | :---: | :---: | :--- |\n"
+        for sub_id in sorted(ev["by_subcategory"]):
+            for o in ev["by_subcategory"][sub_id]:
+                md += (f"| `{sub_id}` | {o['tool']} | `{o['rule_id']}` | {o['severity']} | "
+                       f"{o['kind']} | {o['title']} |\n")
+
+        if ev["unassessed_subcategories"]:
+            md += ("\n## Flagged outside the questionnaire's scope\n\n"
+                   "The tools raised findings against subcategories this assessment "
+                   "does not cover; they warrant adding to the next review:\n\n")
+            for sub_id in ev["unassessed_subcategories"]:
+                md += f"- `{sub_id}`\n"
+
+        if ev["skipped_files"]:
+            md += f"\n_{len(ev['skipped_files'])} file(s) in the evidence directory were unrecognised and skipped._\n"
+
+        path = os.path.join(self.output_dir, "Evidence_Backed_Findings.md")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(md)
+        return path
 
     def generate_executive_briefing(self, analysis: Dict[str, Any]) -> str:
         org = analysis["organization"]

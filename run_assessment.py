@@ -93,20 +93,46 @@ def print_cli_summary(analysis: dict):
             f"€{r['cost_eur']:,}"
         )
     console.print(r_table)
+
+    ev = analysis.get("evidence")
+    if ev:
+        e_table = Table(title="Live Evidence Mapped to CSF Subcategories", border_style="dim")
+        e_table.add_column("Subcategory", style="bold cyan")
+        e_table.add_column("Title", style="bold white")
+        e_table.add_column("Self-rated", justify="center", style="yellow")
+        e_table.add_column("Substantiated", justify="center", style="bold red")
+        e_table.add_column("Live findings", justify="center", style="bold yellow")
+        subs = {s["id"]: s for s in analysis["ranked_risks"]}
+        shown = False
+        for sub_id in sorted(ev["by_subcategory"]):
+            s = subs.get(sub_id)
+            if not s or not s["live_findings"]:
+                continue
+            shown = True
+            e_table.add_row(sub_id, s["title"][:34], f"Tier {s['current_tier']}",
+                            f"Tier {s['substantiated_tier']}", str(s["live_findings"]))
+        if shown:
+            console.print(e_table)
+        tools = ", ".join(f"{t} ({n})" for t, n in sorted(ev["by_tool"].items()))
+        console.print(f"[dim]{ev['total_observations']} observation(s) from: {tools or 'none'}[/dim]")
     console.print()
 
 def main():
     parser = argparse.ArgumentParser(description="NIST CSF 2.0 GRC Assessment Platform")
     parser.add_argument("-d", "--data", default="data/apexfin_assessment.json", help="Path to assessment JSON")
+    parser.add_argument("-e", "--evidence", metavar="DIR",
+                        help="Directory of other tools' output (cloudpath, revenant, "
+                             "appsec-gates SARIF, llm-redteam, agent-breaker) to map to CSF subcategories")
     parser.add_argument("--serve", action="store_true", help="Launch interactive web dashboard")
+    parser.add_argument("--reports", default="reports", help="Directory for the generated reports (default: reports)")
     parser.add_argument("--port", type=int, default=8081, help="Web dashboard port (default: 8081)")
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1; use 0.0.0.0 to expose it)")
     args = parser.parse_args()
 
-    analyzer = GRCAnalyzer(assessment_file=args.data)
+    analyzer = GRCAnalyzer(assessment_file=args.data, evidence_dir=args.evidence)
     analysis = analyzer.analyze()
 
-    reporter = GRCReporter(output_dir="reports")
+    reporter = GRCReporter(output_dir=args.reports)
     reporter.generate_all(analysis)
 
     print_cli_summary(analysis)
@@ -115,6 +141,8 @@ def main():
     console.print("  • [underline cyan]reports/POAM_Remediation_Roadmap.md[/underline cyan] (Engineering Roadmap)")
     console.print("  • [underline cyan]reports/Compliance_Crosswalk.md[/underline cyan] (ISO 27001 & DORA Mapping)")
     console.print("  • [underline cyan]reports/assessment_summary.json[/underline cyan] (Raw Assessment Data)")
+    if "evidence" in analysis:
+        console.print("  • [underline cyan]reports/Evidence_Backed_Findings.md[/underline cyan] (Live Tool Findings → CSF)")
 
     if args.serve:
         console.print(f"\n[bold cyan]Starting Interactive GRC Dashboard on http://{args.host}:{args.port}...[/bold cyan]")

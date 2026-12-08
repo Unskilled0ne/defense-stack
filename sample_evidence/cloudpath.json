@@ -1,0 +1,13 @@
+{
+  "summary": {"posture_score": 0, "total_escalation_paths": 2},
+  "escalation_paths": [
+    {"rule_id": "CP-ESC-01", "name": "PassRole to a new Lambda function", "severity": "CRITICAL",
+     "source_identity": "arn:aws:iam::111122223333:user/dev-lambda-runner", "hop_count": 1},
+    {"rule_id": "CP-ESC-04", "name": "AssumeRole into an admin role", "severity": "HIGH",
+     "source_identity": "arn:aws:iam::111122223333:user/audit-contractor", "hop_count": 2}
+  ],
+  "hygiene_findings": [
+    {"rule_id": "CP-HYG-01", "name": "MFA Not Configured on Privileged User", "severity": "HIGH",
+     "identity": "arn:aws:iam::111122223333:user/dev-lambda-runner"}
+  ]
+}

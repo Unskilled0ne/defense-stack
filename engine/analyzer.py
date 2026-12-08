@@ -1,6 +1,8 @@
 import json
 import os
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
+
+from engine.evidence import collect_evidence
 
 FUNCTION_NAMES = {
     "GV": "GOVERN",
@@ -12,14 +14,19 @@ FUNCTION_NAMES = {
 }
 
 class GRCAnalyzer:
-    def __init__(self, assessment_file: str = "data/apexfin_assessment.json"):
+    def __init__(self, assessment_file: str = "data/apexfin_assessment.json",
+                 evidence_dir: Optional[str] = None):
         self.assessment_file = assessment_file
+        self.evidence_dir = evidence_dir
         with open(assessment_file, "r", encoding="utf-8") as f:
             self.data = json.load(f)
 
     def analyze(self) -> Dict[str, Any]:
         org = self.data["organization"]
         controls = self.data["controls"]
+
+        evidence = collect_evidence(self.evidence_dir) if self.evidence_dir else None
+        ev_by_sub = evidence["by_subcategory"] if evidence else {}
 
         function_metrics = {fn: {"current_sum": 0.0, "target_sum": 0.0, "count": 0} for fn in FUNCTION_NAMES}
         all_subcategories = []
@@ -58,6 +65,12 @@ class GRCAnalyzer:
                 qtr = sub.get("target_qtr", "TBD")
                 qtr_costs[qtr] = qtr_costs.get(qtr, 0) + cost
 
+                observed = ev_by_sub.get(sub["id"], [])
+                open_weaknesses = [o for o in observed if o["kind"] == "weakness"]
+                # A subcategory with live findings against it cannot be read
+                # above Tier 1 ("Partial") on the strength of the questionnaire.
+                substantiated_tier = min(curr, 1.0) if open_weaknesses else curr
+
                 item = {
                     "function_id": fn,
                     "function_name": FUNCTION_NAMES[fn],
@@ -77,7 +90,10 @@ class GRCAnalyzer:
                     "owner": owner,
                     "cost_eur": cost,
                     "target_qtr": qtr,
-                    "compliance": sub.get("compliance_mappings", {})
+                    "compliance": sub.get("compliance_mappings", {}),
+                    "observations": observed,
+                    "live_findings": len(open_weaknesses),
+                    "substantiated_tier": round(substantiated_tier, 2),
                 }
                 all_subcategories.append(item)
 
@@ -115,7 +131,7 @@ class GRCAnalyzer:
 
         sorted_risks = sorted(all_subcategories, key=lambda x: x["risk_score"], reverse=True)
 
-        return {
+        result = {
             "organization": org,
             "overall_maturity": overall_maturity,
             "function_scores": function_scores,
@@ -123,3 +139,10 @@ class GRCAnalyzer:
             "poam_by_quarter": qtr_costs,
             "ranked_risks": sorted_risks
         }
+        if evidence is not None:
+            # Subcategories the tools flagged that the questionnaire does not cover.
+            assessed = {s["id"] for s in all_subcategories}
+            evidence["unassessed_subcategories"] = sorted(
+                set(ev_by_sub) - assessed)
+            result["evidence"] = evidence
+        return result
