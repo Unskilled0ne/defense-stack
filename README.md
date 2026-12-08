@@ -58,6 +58,17 @@ reports what their scanners actually found, mapped to CSF subcategories:
 | llm-redteam | probes that bypassed the guardrails | ID.RA-01 | an identified vulnerability of the AI application |
 | agent-breaker | attacks that succeeded | ID.RA-01 | an identified vulnerability of the AI application |
 
+Each file comes from the tool's own CLI; the file names don't matter, the
+format is detected:
+
+```bash
+python run_cloudpath.py --json evidence/cloudpath.json                 # cloudpath
+python attacker/revenant_audit.py ... --json evidence/revenant.json    # revenant
+gates scan -f sarif -o evidence/appsec.sarif src/                      # appsec-gates
+python run_benchmark.py && cp reports/benchmark_results.json evidence/ # llm-redteam-suite
+python run_agent_breaker.py --report-dir evidence                      # agent-breaker
+```
+
 A subcategory with open findings against it cannot be read above Tier 1 on the
 strength of the questionnaire, so the report shows both the self-rated tier and
 the **substantiated** one. The mappings are this tool's auditor judgement (in
