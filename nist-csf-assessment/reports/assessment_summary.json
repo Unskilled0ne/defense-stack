@@ -1,0 +1,327 @@
+{
+  "organization": {
+    "name": "Apex Financial Technologies S.A.",
+    "industry": "FinTech / Payment Service Provider",
+    "headcount": 210,
+    "regulatory_scope": [
+      "EU DORA",
+      "PCI-DSS v4.0",
+      "GDPR",
+      "ISO 27001:2022"
+    ],
+    "assessment_date": "2026-09-06",
+    "lead_auditor": "Vasilis Tsiamouras",
+    "audit_scope": "Enterprise Hybrid AWS Cloud & Corporate Infrastructure"
+  },
+  "overall_maturity": {
+    "current_score": 2.17,
+    "target_score": 3.72,
+    "overall_gap": 1.56,
+    "total_evaluated_controls": 9,
+    "total_remediation_budget_eur": 185000
+  },
+  "function_scores": {
+    "GV": {
+      "name": "GOVERN",
+      "current_tier": 2.0,
+      "target_tier": 3.5,
+      "gap": 1.5,
+      "count": 2
+    },
+    "ID": {
+      "name": "IDENTIFY",
+      "current_tier": 2.25,
+      "target_tier": 3.75,
+      "gap": 1.5,
+      "count": 2
+    },
+    "PR": {
+      "name": "PROTECT",
+      "current_tier": 2.5,
+      "target_tier": 4.0,
+      "gap": 1.5,
+      "count": 2
+    },
+    "DE": {
+      "name": "DETECT",
+      "current_tier": 2.0,
+      "target_tier": 3.5,
+      "gap": 1.5,
+      "count": 1
+    },
+    "RS": {
+      "name": "RESPOND",
+      "current_tier": 1.5,
+      "target_tier": 3.5,
+      "gap": 2.0,
+      "count": 1
+    },
+    "RC": {
+      "name": "RECOVER",
+      "current_tier": 2.5,
+      "target_tier": 4.0,
+      "gap": 1.5,
+      "count": 1
+    }
+  },
+  "poam_by_owner": {
+    "CISO / Legal": 15000,
+    "Head of Procurement / CISO": 28000,
+    "IT Operations Lead": 18000,
+    "DevSecOps Lead": 12000,
+    "Cloud Security Architect": 22000,
+    "Data Protection Officer / SecOps": 25000,
+    "SOC Lead": 35000,
+    "CISO / Incident Commander": 16000,
+    "Infrastructure Lead": 14000
+  },
+  "poam_by_quarter": {
+    "Q4 2026": 118000,
+    "Q1 2027": 67000
+  },
+  "ranked_risks": [
+    {
+      "function_id": "PR",
+      "function_name": "PROTECT",
+      "category_id": "PR.AA",
+      "id": "PR.AA-01",
+      "title": "Credential & Identity Lifecycle Management",
+      "current_tier": 2.0,
+      "target_tier": 4.0,
+      "gap_tier": 2.0,
+      "evidence": "Google Workspace / Okta in place, but legacy administrator accounts exist in AWS without MFA enforcement.",
+      "gap": "CRITICAL: Multiple privileged IAM users have non-expiring access keys and SMS MFA vulnerable to SIM-swapping.",
+      "likelihood": 5,
+      "impact": 5,
+      "risk_score": 25,
+      "severity": "CRITICAL",
+      "remediation": "Enforce FIDO2 / WebAuthn hardware security keys for all privileged access; automate IAM key rotation every 90 days.",
+      "owner": "Cloud Security Architect",
+      "cost_eur": 22000,
+      "target_qtr": "Q4 2026",
+      "compliance": {
+        "iso27001": "A.5.15, A.5.17",
+        "dora": "Article 9"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.0
+    },
+    {
+      "function_id": "RS",
+      "function_name": "RESPOND",
+      "category_id": "RS.MA",
+      "id": "RS.MA-01",
+      "title": "Incident Response Plan & Execution",
+      "current_tier": 1.5,
+      "target_tier": 3.5,
+      "gap_tier": 2.0,
+      "evidence": "A generic Incident Response PDF exists from 2023. No tabletop exercises conducted; no SLA defined for regulatory disclosure.",
+      "gap": "High risk of non-compliance with EU DORA strict 4-hour major incident notification requirements.",
+      "likelihood": 4,
+      "impact": 5,
+      "risk_score": 20,
+      "severity": "CRITICAL",
+      "remediation": "Revise IRP with DORA-compliant escalation matrix; conduct bi-annual executive ransomware tabletop simulation.",
+      "owner": "CISO / Incident Commander",
+      "cost_eur": 16000,
+      "target_qtr": "Q4 2026",
+      "compliance": {
+        "iso27001": "A.5.24",
+        "dora": "Article 11, 19"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 1.5
+    },
+    {
+      "function_id": "GV",
+      "function_name": "GOVERN",
+      "category_id": "GV.SC",
+      "id": "GV.SC-04",
+      "title": "Third-Party Supplier Due Diligence",
+      "current_tier": 1.5,
+      "target_tier": 3.5,
+      "gap_tier": 2.0,
+      "evidence": "Procurement conducts ad-hoc security questionnaires. No continuous monitoring of SaaS vendor posture.",
+      "gap": "High risk of third-party breach via critical cloud providers without SOC 2 Type II validation.",
+      "likelihood": 4,
+      "impact": 4,
+      "risk_score": 16,
+      "severity": "HIGH",
+      "remediation": "Implement an automated Third-Party Risk Management (TPRM) platform and mandate SOC 2 / ISO 27001 for Tier 1 vendors.",
+      "owner": "Head of Procurement / CISO",
+      "cost_eur": 28000,
+      "target_qtr": "Q1 2027",
+      "compliance": {
+        "iso27001": "A.5.19",
+        "dora": "Article 28"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 1.5
+    },
+    {
+      "function_id": "ID",
+      "function_name": "IDENTIFY",
+      "category_id": "ID.RA",
+      "id": "ID.RA-01",
+      "title": "Vulnerability Identification & Threat Modeling",
+      "current_tier": 2.5,
+      "target_tier": 3.5,
+      "gap_tier": 1.0,
+      "evidence": "Quarterly external penetration testing performed; internal vulnerability scanning is irregular.",
+      "gap": "Zero automated container image scanning in CI/CD pipeline leading to vulnerable third-party packages in production.",
+      "likelihood": 4,
+      "impact": 4,
+      "risk_score": 16,
+      "severity": "HIGH",
+      "remediation": "Integrate automated DevSecOps container security scanner (Trivy/Snyk) into GitLab CI pipeline with build-blocking policy.",
+      "owner": "DevSecOps Lead",
+      "cost_eur": 12000,
+      "target_qtr": "Q4 2026",
+      "compliance": {
+        "iso27001": "A.8.8",
+        "dora": "Article 24"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.5
+    },
+    {
+      "function_id": "DE",
+      "function_name": "DETECT",
+      "category_id": "DE.CM",
+      "id": "DE.CM-01",
+      "title": "Network & Cloud Telemetry Monitoring",
+      "current_tier": 2.0,
+      "target_tier": 3.5,
+      "gap_tier": 1.5,
+      "evidence": "AWS CloudWatch and GuardDuty enabled. Centralized SIEM lacks endpoint detection telemetry.",
+      "gap": "No EDR deployed on 40% of macOS/Linux engineer workstations; blind spots in lateral movement detection.",
+      "likelihood": 4,
+      "impact": 4,
+      "risk_score": 16,
+      "severity": "HIGH",
+      "remediation": "Deploy enterprise EDR (CrowdStrike/Wazuh) across 100% of workstations and integrate into 24/7 MDR SOC.",
+      "owner": "SOC Lead",
+      "cost_eur": 35000,
+      "target_qtr": "Q4 2026",
+      "compliance": {
+        "iso27001": "A.8.16",
+        "dora": "Article 10"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.0
+    },
+    {
+      "function_id": "RC",
+      "function_name": "RECOVER",
+      "category_id": "RC.RP",
+      "id": "RC.RP-01",
+      "title": "Restoration of Core Banking Services",
+      "current_tier": 2.5,
+      "target_tier": 4.0,
+      "gap_tier": 1.5,
+      "evidence": "Daily automated AWS snapshots taken and replicated to secondary EU region.",
+      "gap": "Backups have not undergone a clean bare-metal restoration drill in the past 12 months; RTO/RPO untested.",
+      "likelihood": 3,
+      "impact": 5,
+      "risk_score": 15,
+      "severity": "HIGH",
+      "remediation": "Implement immutable AWS S3 Object Lock for air-gapped ransomware backups and conduct full disaster recovery failover drill.",
+      "owner": "Infrastructure Lead",
+      "cost_eur": 14000,
+      "target_qtr": "Q1 2027",
+      "compliance": {
+        "iso27001": "A.8.14",
+        "dora": "Article 12"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.5
+    },
+    {
+      "function_id": "ID",
+      "function_name": "IDENTIFY",
+      "category_id": "ID.AM",
+      "id": "ID.AM-01",
+      "title": "Hardware & Virtual Infrastructure Inventory",
+      "current_tier": 2.0,
+      "target_tier": 4.0,
+      "gap_tier": 2.0,
+      "evidence": "AWS resources tracked via Terraform, but on-prem endpoints and branch office devices rely on manual spreadsheets.",
+      "gap": "Shadow IT and unmanaged laptops connecting via remote VPN without continuous endpoint discovery.",
+      "likelihood": 4,
+      "impact": 3,
+      "risk_score": 12,
+      "severity": "HIGH",
+      "remediation": "Deploy automated Cyber Asset Attack Surface Management (CAASM) agent syncing all assets into CMDB.",
+      "owner": "IT Operations Lead",
+      "cost_eur": 18000,
+      "target_qtr": "Q4 2026",
+      "compliance": {
+        "iso27001": "A.8.1",
+        "dora": "Article 8"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.0
+    },
+    {
+      "function_id": "PR",
+      "function_name": "PROTECT",
+      "category_id": "PR.DS",
+      "id": "PR.DS-01",
+      "title": "Data-at-Rest & In-Transit Protection",
+      "current_tier": 3.0,
+      "target_tier": 4.0,
+      "gap_tier": 1.0,
+      "evidence": "TLS 1.3 enforced on public APIs; RDS database encrypted with AWS KMS.",
+      "gap": "Lack of Data Loss Prevention (DLP) controls on employee workstations and customer support ticketing exports.",
+      "likelihood": 3,
+      "impact": 4,
+      "risk_score": 12,
+      "severity": "HIGH",
+      "remediation": "Deploy endpoint DLP to block unencrypted cardholder data exports; implement automated PII tokenization.",
+      "owner": "Data Protection Officer / SecOps",
+      "cost_eur": 25000,
+      "target_qtr": "Q1 2027",
+      "compliance": {
+        "iso27001": "A.8.24",
+        "dora": "Article 9"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 3.0
+    },
+    {
+      "function_id": "GV",
+      "function_name": "GOVERN",
+      "category_id": "GV.OC",
+      "id": "GV.OC-01",
+      "title": "Organizational Mission & Regulatory Stakeholders",
+      "current_tier": 2.5,
+      "target_tier": 3.5,
+      "gap_tier": 1.0,
+      "evidence": "Business strategy defines growth targets, but cybersecurity risk appetite is not formalized in board charter.",
+      "gap": "Lack of quantified risk appetite metrics (e.g. Value-at-Risk) reviewed by Board of Directors.",
+      "likelihood": 3,
+      "impact": 3,
+      "risk_score": 9,
+      "severity": "MEDIUM",
+      "remediation": "Establish a Board-level Cybersecurity Committee with quarterly review of quantified risk tolerance.",
+      "owner": "CISO / Legal",
+      "cost_eur": 15000,
+      "target_qtr": "Q4 2026",
+      "compliance": {
+        "iso27001": "Clause 4.1",
+        "dora": "Article 5"
+      },
+      "observations": [],
+      "live_findings": 0,
+      "substantiated_tier": 2.5
+    }
+  ]
+}

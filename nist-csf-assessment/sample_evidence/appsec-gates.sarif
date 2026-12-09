@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {"tool": {"driver": {"name": "appsec-gates", "rules": []}},
+     "results": [
+       {"ruleId": "AG004", "level": "error", "message": {"text": "subprocess call with shell=True and a tainted argument"}},
+       {"ruleId": "AG017", "level": "warning", "message": {"text": "jwt.decode without signature verification"}}
+     ]}
+  ]
+}
