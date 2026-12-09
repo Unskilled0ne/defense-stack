@@ -79,7 +79,7 @@ a brute-force correlation (6 failures in 60 seconds).
 
 `shadowpot/forwarder.py` sends brute-force bursts (5 attempts, then a
 5-minute cooldown per IP) and payload captures to
-[aegis-soar](https://github.com/Unskilled0ne/aegis-soar). Configure or disable
+[aegis-soar](https://github.com/Unskilled0ne/defense-stack/tree/main/aegis-soar). Configure or disable
 it under `integrations.soar`.
 
 ## Safe payload capture

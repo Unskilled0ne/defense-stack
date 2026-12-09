@@ -50,7 +50,7 @@ The rule set was also run against a real, heavily customised Arch workstation (1
 ## Usage
 
 ```bash
-pip install git+https://github.com/Unskilled0ne/cinder
+pip install "git+https://github.com/Unskilled0ne/defense-stack#subdirectory=cinder"
 
 # Live host (run as root to read shadow, sudoers and every home directory)
 sudo cinder triage -o /cases/web01 --case IR-2026-1128

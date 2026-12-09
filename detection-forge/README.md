@@ -10,7 +10,7 @@ There is no official Sigma backend for Wazuh, and Wazuh rules cannot express arb
 - **49 benign commands** that no medium-or-higher rule may fire on.
 - **14 rules skipped, each with its reason** (they need fields the data does not have). Nothing is silently dropped.
 
-The target data is the [ShadowPot](https://github.com/Unskilled0ne/shadowpot) honeypot: SigmaHQ's Linux `process_creation` rules run against the commands attackers type, answering *"which community detections would have fired if this session had happened on a real server?"*
+The target data is the [ShadowPot](https://github.com/Unskilled0ne/defense-stack/tree/main/shadowpot) honeypot: SigmaHQ's Linux `process_creation` rules run against the commands attackers type, answering *"which community detections would have fired if this session had happened on a real server?"*
 
 ## How the compiler works
 

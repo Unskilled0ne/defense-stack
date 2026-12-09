@@ -3,7 +3,7 @@
 Passive network detection on a Raspberry Pi 4 (4 GB). Suricata and Zeek watch
 a switch mirror port; a small Python forwarder tails their logs, normalises
 the events, checks them against an IOC blocklist and ships batches to a SOAR
-endpoint such as [aegis-soar](https://github.com/Unskilled0ne/aegis-soar).
+endpoint such as [aegis-soar](https://github.com/Unskilled0ne/defense-stack/tree/main/aegis-soar).
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -124,7 +124,7 @@ python3 run_forwarder.py hunt -q 'beacon|c2' --regex --format json
 
 aegis-soar raises its confidence and recommends a firewall block when the same
 source IP shows up in an NDR alert and in
-[shadowpot](https://github.com/Unskilled0ne/shadowpot) session logs.
+[shadowpot](https://github.com/Unskilled0ne/defense-stack/tree/main/shadowpot) session logs.
 
 ## Development
 

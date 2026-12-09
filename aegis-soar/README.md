@@ -1,8 +1,8 @@
 # aegis-soar
 
 Incident response orchestration for a small SOC or homelab. It takes alerts
-from [shadowpot](https://github.com/Unskilled0ne/shadowpot),
-[pi4-ndr-sensor](https://github.com/Unskilled0ne/pi4-ndr-sensor), Wazuh and
+from [shadowpot](https://github.com/Unskilled0ne/defense-stack/tree/main/shadowpot),
+[pi4-ndr-sensor](https://github.com/Unskilled0ne/defense-stack/tree/main/pi4-ndr-sensor), Wazuh and
 the other tools here, enriches them, decides what they are, and either
 contains them automatically or queues the containment for a human to approve.
 
