@@ -9,7 +9,7 @@ authors = [{ name = "Vasilis Tsiamouras" }]
 dependencies = [
     "pyelftools>=0.31",
     "yara-x>=0.10",
-    "stix2>=3.0",
+    "stix2>=3.0.2",
 ]
 
 [project.optional-dependencies]
