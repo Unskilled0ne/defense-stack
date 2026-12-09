@@ -1,0 +1,36 @@
+# Every planted technique must be found, at the right place, with the right rule.
+# The clean images must produce nothing at high or critical.
+compromised:
+  - {rule: CIN-L001, severity: critical, path: /var/log/auth.log}
+  - {rule: CIN-L003, severity: critical, path: /var/log/auth.log}
+  - {rule: CIN-L004, severity: high, path: /var/log/auth.log}
+  - {rule: CIN-A001, severity: critical, path: /etc/passwd}
+  - {rule: CIN-A005, severity: high, path: /etc/passwd}
+  - {rule: CIN-I001, severity: high, path: /etc/cron.d/sysupdate, technique: T1053.003}
+  - {rule: CIN-I003, severity: critical, path: /etc/systemd/system/dbus-helper.service, technique: T1543.002}
+  - {rule: CIN-I007, severity: high, path: /etc/rc.local, technique: T1037.004}
+  - {rule: CIN-I012, severity: high, path: /etc/rc.local}
+  - {rule: CIN-I001, severity: high, path: /root/.bashrc, technique: T1546.004}
+  - {rule: CIN-I009, severity: medium, path: /root/.bashrc}
+  - {rule: CIN-K001, severity: high, path: /var/www/.ssh/authorized_keys}
+  - {rule: CIN-K006, severity: medium, path: /etc/ssh/sshd_config.d/10-access.conf}
+  - {rule: CIN-S002, severity: high, path: /etc/sudoers.d/90-www}
+  - {rule: CIN-P001, severity: critical, path: /etc/ld.so.preload}
+  - {rule: CIN-M001, severity: critical, path: /etc/pam.d/common-auth}
+  - {rule: CIN-V001, severity: high, path: /usr/bin/whoami}
+  - {rule: CIN-F001, severity: critical, path: "/var/tmp/. /.s"}
+  - {rule: CIN-F003, severity: high, path: "/var/tmp/. "}
+  - {rule: CIN-F002, severity: high, path: /usr/bin/kworkerd}
+  - {rule: CIN-V002, severity: medium, path: /usr/bin/kworkerd}
+  - {rule: CIN-F004, severity: high, path: /tmp/xmrig}
+  - {rule: CIN-I002, severity: medium, path: /root/.bash_history}
+  - {rule: CIN-I010, severity: medium, path: /root/.bash_history}
+  - {rule: CIN-I012, severity: high, path: /root/.bash_history}
+  - {rule: CIN-I013, severity: medium, path: /root/.bash_history}
+  - {rule: CIN-I016, severity: medium, path: /root/.bash_history}
+  - {rule: CIN-I009, severity: medium, path: /root/.bash_history}
+
+clean_max_severity: medium
+clean_images:
+  - debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+  - ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2

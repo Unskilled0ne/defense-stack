@@ -1,0 +1,126 @@
+# Command-line indicators of compromise. Each one is matched line by line against
+# persistence locations (cron, systemd units, shell init files, rc scripts, ...) and,
+# where scope includes history, against shell history files. Comment lines in
+# persistence files are skipped: they never run.
+#
+# A finding's ATT&CK techniques are the indicator's plus the technique of the location
+# it was found in, so a reverse shell in a crontab reads T1059.004 + T1053.003.
+
+- id: CIN-I001
+  title: Remote content piped straight into a shell
+  severity: high
+  techniques: [T1105, T1059.004]
+  scope: [persistence, history]
+  regex: '\b(curl|wget|fetch)\b[^|;\n]*\|\s*(sudo\s+)?(ba|da|z|k)?sh\b'
+
+- id: CIN-I002
+  title: Payload downloaded into a world-writable directory
+  severity: medium
+  techniques: [T1105]
+  scope: [persistence, history]
+  regex: '\b(curl|wget)\b[^;\n]*(-o\s*|-O\s*|>\s*)/(tmp|var/tmp|dev/shm)/'
+
+- id: CIN-I003
+  title: Bash /dev/tcp or /dev/udp network redirection (reverse shell)
+  severity: critical
+  techniques: [T1059.004]
+  scope: [persistence, history]
+  regex: '/dev/(tcp|udp)/[A-Za-z0-9.\-]+/\d+'
+
+- id: CIN-I004
+  title: Netcat started with a program attached (bind or reverse shell)
+  severity: critical
+  techniques: [T1059.004]
+  scope: [persistence, history]
+  regex: '\b(nc|ncat|netcat)\b[^\n]*\s-[a-z]*[ec]\s'
+
+- id: CIN-I005
+  title: Interpreter one-liner opening a network socket
+  severity: high
+  techniques: [T1059.006]
+  scope: [persistence, history]
+  regex: '\b(python[0-9.]*|perl|ruby|php)\b[^\n]*\s-[a-z]*[ercR]\s[^\n]*(socket|fsockopen|TCPSocket|IO::Socket)'
+
+- id: CIN-I006
+  title: Base64-decoded content executed by a shell
+  severity: high
+  techniques: [T1140, T1027]
+  scope: [persistence, history]
+  regex: 'base64\s+(-d|--decode|-D)\b[^\n]*\|\s*(sudo\s+)?(ba|da|z)?sh\b'
+
+- id: CIN-I007
+  title: Program executed from a world-writable directory
+  severity: high
+  techniques: [T1036]
+  scope: [persistence]
+  regex: '(ExecStart(Pre|Post)?=[-@+!]*|^\s*|[;&|]\s*|\b(ba|da|z)?sh\s+|\b(nohup|exec|setsid|nice|env|sudo|timeout\s+\S+)\s+|^(\S+\s+){5,6})/(tmp|var/tmp|dev/shm)/\S'
+
+- id: CIN-I008
+  title: LD_PRELOAD set from a persistence location
+  severity: high
+  techniques: [T1574.006]
+  scope: [persistence]
+  regex: '\bLD_PRELOAD\s*='
+
+- id: CIN-I009
+  title: Shell history disabled or wiped
+  severity: medium
+  techniques: [T1070.003]
+  scope: [persistence, history]
+  regex: '(unset\s+HISTFILE|HISTFILE=/dev/null|HISTSIZE=0\b|HISTFILESIZE=0\b|\bhistory\s+-c\b|\brm\s[^\n]*\.(bash|zsh)_history|ln\s+-s\S*\s+/dev/null\s+\S*history)'
+
+- id: CIN-I010
+  title: File made immutable with chattr
+  severity: medium
+  techniques: [T1222.002]
+  scope: [persistence, history]
+  regex: '\bchattr\s+[^\n]*\+[a-z]*i'
+
+- id: CIN-I011
+  title: Firewall or security service turned off
+  severity: medium
+  techniques: [T1562.001, T1562.004]
+  scope: [persistence, history]
+  regex: '(\biptables\s+(-F|--flush)\b|\bufw\s+disable\b|\bsetenforce\s+0\b|\bsystemctl\s+(stop|disable|mask)\s+[^\n]*\b(firewalld|auditd|apparmor|wazuh-agent|falco|crowdsec)\b)'
+
+- id: CIN-I012
+  title: Cryptocurrency miner
+  severity: high
+  techniques: [T1496]
+  scope: [persistence, history]
+  regex: '(stratum\+(tcp|ssl)://|\bxmrig\b|\bminerd\b|--donate-level)'
+
+- id: CIN-I013
+  title: SSH key appended to an authorized_keys file
+  severity: medium
+  techniques: [T1098.004]
+  scope: [persistence, history]
+  regex: '>>?\s*\S*authorized_keys2?\b'
+
+- id: CIN-I014
+  title: Account created with UID 0 or a duplicate UID
+  severity: critical
+  techniques: [T1136.001]
+  scope: [persistence, history]
+  regex: '\b(useradd|adduser|usermod)\b[^\n]*(\s-o\b|--non-unique|\s(-u|--uid)\s*0\b)'
+
+- id: CIN-I015
+  title: setuid or setgid bit added to a file
+  severity: medium
+  techniques: [T1548.001]
+  scope: [persistence, history]
+  regex: '\bchmod\s+(-\S+\s+)*([0-7]?[2467][0-7]{3}|[ugoa]*\+[rwx]*s)\s'
+
+- id: CIN-I016
+  title: Log files deleted or truncated
+  severity: medium
+  techniques: [T1070.002]
+  scope: [persistence, history]
+  regex: '\b(rm|shred|truncate|unlink)\b[^\n]*\s/var/log/|>\s*/var/log/\S+|\bjournalctl\s+[^\n]*--vacuum'
+
+- id: CIN-I017
+  title: Common post-exploitation tool
+  severity: medium
+  techniques: [T1588.002]
+  scope: [persistence, history]
+  regex: '\b(linpeas|linenum|pspy\d*|mimipenguin|chisel|ligolo|sliver-client|msfvenom|meterpreter|gsocket|gs-netcat)\b'

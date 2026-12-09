@@ -1,0 +1,126 @@
+timestamp_utc,source,event,subject,detail
+2026-11-28T03:00:01Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:02Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:03Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:04Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:05Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:06Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:07Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:08Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:00:09Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:10Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:11Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:12Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:13Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:14Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:15Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:16Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:17Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:18Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:01:19Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:20Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:21Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:22Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:23Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:24Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:25Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:26Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:27Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:28Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:02:29Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:03:30Z,auth.log,ssh-failed,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:04:12Z,auth.log,ssh-accepted,root,"method=password, ip=203.0.113.50"
+2026-11-28T03:06:40Z,auth.log,user-added,sysadm,uid=0
+2026-11-28T03:07:02Z,auth.log,group-member-added,www-data,group=sudo
+2026-11-28T03:10:00Z,fs,file-modified,/etc/cron.d/sysupdate,-rw-r--r-- uid=1000 size=60 [CIN-I001]
+2026-11-28T03:10:00Z,fs,file-modified,/etc/ld.so.preload,-rw-r--r-- uid=1000 size=45 [CIN-P001]
+2026-11-28T03:10:00Z,fs,file-modified,/etc/pam.d/common-auth,-rw-r--r-- uid=1000 size=1244 [CIN-M001]
+2026-11-28T03:10:00Z,fs,file-modified,/etc/passwd,-rw-r--r-- uid=1000 size=869 [CIN-A005]
+2026-11-28T03:10:00Z,fs,file-modified,/etc/rc.local,-rwxr-xr-x uid=1000 size=87 [CIN-I012]
+2026-11-28T03:10:00Z,fs,file-modified,/etc/shadow,-rw-r----- uid=1000 size=502
+2026-11-28T03:10:00Z,fs,file-modified,/etc/ssh/sshd_config.d/10-access.conf,-rw-r--r-- uid=1000 size=78
+2026-11-28T03:10:00Z,fs,file-modified,/etc/sudoers.d/90-www,-rw-r--r-- uid=1000 size=33 [CIN-S002]
+2026-11-28T03:10:00Z,fs,file-modified,/etc/systemd/system/dbus-helper.service,-rw-r--r-- uid=1000 size=164 [CIN-I003]
+2026-11-28T03:10:00Z,fs,file-modified,/root/.bash_history,-rw-r--r-- uid=1000 size=327 [CIN-I012]
+2026-11-28T03:10:00Z,fs,file-modified,/root/.bashrc,-rw-r--r-- uid=1000 size=640 [CIN-I001]
+2026-11-28T03:10:00Z,fs,file-modified,/tmp/xmrig,-rwxr-xr-x uid=1000 size=35664 [CIN-F004]
+2026-11-28T03:10:00Z,fs,file-modified,/usr/bin/kworkerd,-rwsr-xr-x uid=1000 size=43888 [CIN-F002]
+2026-11-28T03:10:00Z,fs,file-modified,/usr/bin/whoami,-rwxr-xr-x uid=1000 size=39803 [CIN-V001]
+2026-11-28T03:10:00Z,fs,file-modified,/var/tmp/. /.s,-rwsr-xr-x uid=1000 size=1265648 [CIN-F004]
+2026-11-28T03:10:00Z,fs,file-modified,/var/www/.ssh/authorized_keys,-rw-r--r-- uid=1000 size=89 [CIN-K001]
+2026-11-28T03:12:00Z,fs,file-modified,/var/log/auth.log,-rw-r--r-- uid=1000 size=3072 [CIN-L004]
+2026-12-03T01:16:03Z,fs,link-modified,/etc/systemd/system/multi-user.target.wants/dbus-helper.service,lrwxrwxrwx uid=1000 size=39
+2026-12-03T01:16:04Z,fs,file-modified,/var/tmp/. ,drwxr-xr-x uid=1000 size=60 [CIN-F003]
+2026-12-03T01:21:46Z,fs,file-modified,/etc/hosts,-rwxr-xr-x uid=1000 size=0
+2026-12-03T01:21:46Z,fs,file-modified,/etc/resolv.conf,-rwxr-xr-x uid=1000 size=0
+2026-12-03T01:21:46Z,fs,file-changed,/etc/apt/apt.conf.d/01autoremove,-rw-r--r-- uid=1000 size=399
+2026-12-03T01:21:46Z,fs,file-changed,/etc/apt/apt.conf.d/70debconf,-rw-r--r-- uid=1000 size=182
+2026-12-03T01:21:46Z,fs,file-changed,/etc/apt/apt.conf.d/docker-autoremove-suggests,-rw-r--r-- uid=1000 size=759
+2026-12-03T01:21:46Z,fs,file-changed,/etc/apt/apt.conf.d/docker-clean,-rw-r--r-- uid=1000 size=1175
+2026-12-03T01:21:46Z,fs,file-changed,/etc/apt/apt.conf.d/docker-gzip-indexes,-rw-r--r-- uid=1000 size=481
+2026-12-03T01:21:46Z,fs,file-changed,/etc/apt/apt.conf.d/docker-no-languages,-rw-r--r-- uid=1000 size=269
+2026-12-03T01:21:46Z,fs,file-changed,/etc/bash.bashrc,-rw-r--r-- uid=1000 size=1994
+2026-12-03T01:21:46Z,fs,file-changed,/etc/cron.d/e2scrub_all,-rw-r--r-- uid=1000 size=201
+2026-12-03T01:21:46Z,fs,file-changed,/etc/cron.d/sysupdate,-rw-r--r-- uid=1000 size=60 [CIN-I001]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/cron.daily/apt-compat,-rwxr-xr-x uid=1000 size=1478
+2026-12-03T01:21:46Z,fs,file-changed,/etc/cron.daily/dpkg,-rwxr-xr-x uid=1000 size=123
+2026-12-03T01:21:46Z,fs,file-changed,/etc/environment,-rw-r--r-- uid=1000 size=0
+2026-12-03T01:21:46Z,fs,file-changed,/etc/fstab,-rw-r--r-- uid=1000 size=37
+2026-12-03T01:21:46Z,fs,file-changed,/etc/group,-rw-r--r-- uid=1000 size=434
+2026-12-03T01:21:46Z,fs,file-changed,/etc/gshadow,-rw-r----- uid=1000 size=364
+2026-12-03T01:21:46Z,fs,file-changed,/etc/init.d/hwclock.sh,-rwxr-xr-x uid=1000 size=1748
+2026-12-03T01:21:46Z,fs,file-changed,/etc/ld.so.conf,-rw-r--r-- uid=1000 size=34
+2026-12-03T01:21:46Z,fs,file-changed,/etc/ld.so.conf.d/libc.conf,-rw-r--r-- uid=1000 size=44
+2026-12-03T01:21:46Z,fs,file-changed,/etc/ld.so.conf.d/x86_64-linux-gnu.conf,-rw-r--r-- uid=1000 size=100
+2026-12-03T01:21:46Z,fs,file-changed,/etc/ld.so.preload,-rw-r--r-- uid=1000 size=45 [CIN-P001]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/chfn,-rw-r--r-- uid=1000 size=384
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/chpasswd,-rw-r--r-- uid=1000 size=92
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/chsh,-rw-r--r-- uid=1000 size=581
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/common-account,-rw-r--r-- uid=1000 size=1208
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/common-auth,-rw-r--r-- uid=1000 size=1244 [CIN-M001]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/common-password,-rw-r--r-- uid=1000 size=1620
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/common-session,-rw-r--r-- uid=1000 size=1113
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/common-session-noninteractive,-rw-r--r-- uid=1000 size=1154
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/login,-rw-r--r-- uid=1000 size=4126
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/newusers,-rw-r--r-- uid=1000 size=92
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/other,-rw-r--r-- uid=1000 size=520
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/passwd,-rw-r--r-- uid=1000 size=92
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/runuser,-rw-r--r-- uid=1000 size=143
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/runuser-l,-rw-r--r-- uid=1000 size=138
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/su,-rw-r--r-- uid=1000 size=2259
+2026-12-03T01:21:46Z,fs,file-changed,/etc/pam.d/su-l,-rw-r--r-- uid=1000 size=137
+2026-12-03T01:21:46Z,fs,file-changed,/etc/passwd,-rw-r--r-- uid=1000 size=869 [CIN-A005]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/profile,-rw-r--r-- uid=1000 size=769
+2026-12-03T01:21:46Z,fs,file-changed,/etc/rc.local,-rwxr-xr-x uid=1000 size=87 [CIN-I012]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/security/pam_env.conf,-rw-r--r-- uid=1000 size=2971
+2026-12-03T01:21:46Z,fs,file-changed,/etc/shadow,-rw-r----- uid=1000 size=502
+2026-12-03T01:21:46Z,fs,file-changed,/etc/ssh/sshd_config.d/10-access.conf,-rw-r--r-- uid=1000 size=78
+2026-12-03T01:21:46Z,fs,file-changed,/etc/sudoers.d/90-www,-rw-r--r-- uid=1000 size=33 [CIN-S002]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/systemd/system/dbus-helper.service,-rw-r--r-- uid=1000 size=164 [CIN-I003]
+2026-12-03T01:21:46Z,fs,file-changed,/etc/timezone,-rw-r--r-- uid=1000 size=8
+2026-12-03T01:21:46Z,fs,file-changed,/etc/update-motd.d/10-uname,-rwxr-xr-x uid=1000 size=23
+2026-12-03T01:21:46Z,fs,file-changed,/root/.bash_history,-rw-r--r-- uid=1000 size=327 [CIN-I012]
+2026-12-03T01:21:46Z,fs,file-changed,/root/.bashrc,-rw-r--r-- uid=1000 size=640 [CIN-I001]
+2026-12-03T01:21:46Z,fs,file-changed,/root/.profile,-rw-r--r-- uid=1000 size=161
+2026-12-03T01:21:46Z,fs,file-changed,/tmp/xmrig,-rwxr-xr-x uid=1000 size=35664 [CIN-F004]
+2026-12-03T01:21:46Z,fs,file-changed,/usr/bin/kworkerd,-rwsr-xr-x uid=1000 size=43888 [CIN-F002]
+2026-12-03T01:21:46Z,fs,file-changed,/usr/bin/whoami,-rwxr-xr-x uid=1000 size=39803 [CIN-V001]
+2026-12-03T01:21:46Z,fs,file-changed,/usr/lib/os-release,-rw-r--r-- uid=1000 size=267
+2026-12-03T01:21:46Z,fs,file-changed,/usr/sbin/policy-rc.d,-rwxr-xr-x uid=1000 size=255
+2026-12-03T01:21:46Z,fs,file-changed,/var/log/auth.log,-rw-r--r-- uid=1000 size=3072 [CIN-L004]
+2026-12-03T01:21:46Z,fs,file-changed,/var/log/btmp,-rw-rw---- uid=1000 size=0
+2026-12-03T01:21:46Z,fs,file-changed,/var/log/lastlog,-rw-rw-r-- uid=1000 size=0
+2026-12-03T01:21:46Z,fs,file-changed,/var/log/wtmp,-rw-rw-r-- uid=1000 size=0
+2026-12-03T01:21:46Z,fs,link-changed,/etc/localtime,lrwxrwxrwx uid=1000 size=27
+2026-12-03T01:21:46Z,fs,link-changed,/etc/os-release,lrwxrwxrwx uid=1000 size=21
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/multi-user.target.wants/dbus-helper.service,lrwxrwxrwx uid=1000 size=39
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/multi-user.target.wants/e2scrub_reap.service,lrwxrwxrwx uid=1000 size=40
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer,lrwxrwxrwx uid=1000 size=43
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/timers.target.wants/apt-daily.timer,lrwxrwxrwx uid=1000 size=35
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/timers.target.wants/dpkg-db-backup.timer,lrwxrwxrwx uid=1000 size=40
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/timers.target.wants/e2scrub_all.timer,lrwxrwxrwx uid=1000 size=37
+2026-12-03T01:21:46Z,fs,link-changed,/etc/systemd/system/timers.target.wants/fstrim.timer,lrwxrwxrwx uid=1000 size=32
+2026-12-03T01:21:46Z,fs,file-changed,/var/tmp/. ,drwxr-xr-x uid=1000 size=60 [CIN-F003]
+2026-12-03T01:21:46Z,fs,file-changed,/var/tmp/. /.s,-rwsr-xr-x uid=1000 size=1265648 [CIN-F004]
+2026-12-03T01:21:46Z,fs,file-changed,/var/www/.ssh/authorized_keys,-rw-r--r-- uid=1000 size=89 [CIN-K001]
+2026-12-03T01:21:46Z,fs,file-modified,/etc/hostname,-rwxr-xr-x uid=1000 size=6
