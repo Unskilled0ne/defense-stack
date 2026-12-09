@@ -127,8 +127,8 @@ TheHive is unreachable the case is still kept locally and marked
 ## Run it
 
 ```bash
-git clone https://github.com/Unskilled0ne/aegis-soar.git
-cd aegis-soar
+git clone https://github.com/Unskilled0ne/defense-stack.git
+cd defense-stack/aegis-soar
 python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 
@@ -174,13 +174,13 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8000/api/v1/executions
 
 ## Supply chain
 
-Images are published to `ghcr.io/unskilled0ne/aegis-soar` with a BuildKit SBOM, SLSA provenance, a keyless cosign signature and a GitHub build attestation:
+Images are published to `ghcr.io/unskilled0ne/defense-stack/aegis-soar` with a BuildKit SBOM, SLSA provenance, a keyless cosign signature and a GitHub build attestation:
 
 ```bash
-cosign verify ghcr.io/unskilled0ne/aegis-soar:latest \
-  --certificate-identity-regexp '^https://github.com/Unskilled0ne/aegis-soar/' \
+cosign verify ghcr.io/unskilled0ne/defense-stack/aegis-soar:latest \
+  --certificate-identity-regexp '^https://github.com/Unskilled0ne/defense-stack/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-gh attestation verify oci://ghcr.io/unskilled0ne/aegis-soar:latest --owner Unskilled0ne
+gh attestation verify oci://ghcr.io/unskilled0ne/defense-stack/aegis-soar:latest --owner Unskilled0ne
 ```
 
 ## Author

@@ -44,8 +44,8 @@ gets a shell and you get their commands. Set it to `false` to accept only
 ## Run it
 
 ```bash
-git clone https://github.com/Unskilled0ne/shadowpot.git
-cd shadowpot
+git clone https://github.com/Unskilled0ne/defense-stack.git
+cd defense-stack/shadowpot
 python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 
@@ -95,13 +95,13 @@ Refused fetches are logged with a `blocked` reason, which is itself a useful sig
 
 ## Supply chain
 
-Images are published to `ghcr.io/unskilled0ne/shadowpot` with a BuildKit SBOM, SLSA provenance, a keyless cosign signature and a GitHub build attestation:
+Images are published to `ghcr.io/unskilled0ne/defense-stack/shadowpot` with a BuildKit SBOM, SLSA provenance, a keyless cosign signature and a GitHub build attestation:
 
 ```bash
-cosign verify ghcr.io/unskilled0ne/shadowpot:latest \
-  --certificate-identity-regexp '^https://github.com/Unskilled0ne/shadowpot/' \
+cosign verify ghcr.io/unskilled0ne/defense-stack/shadowpot:latest \
+  --certificate-identity-regexp '^https://github.com/Unskilled0ne/defense-stack/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-gh attestation verify oci://ghcr.io/unskilled0ne/shadowpot:latest --owner Unskilled0ne
+gh attestation verify oci://ghcr.io/unskilled0ne/defense-stack/shadowpot:latest --owner Unskilled0ne
 ```
 
 ## Layout

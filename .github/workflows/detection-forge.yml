@@ -1,12 +1,23 @@
-name: CI
+name: detection-forge
 
 on:
   push:
     branches: [main]
+    paths:
+      - "detection-forge/**"
+      - ".github/workflows/detection-forge.yml"
   pull_request:
+    paths:
+      - "detection-forge/**"
+      - ".github/workflows/detection-forge.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: detection-forge
 
 jobs:
   forge:

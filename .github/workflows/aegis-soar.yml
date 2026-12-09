@@ -1,13 +1,23 @@
-name: Python application
+name: aegis-soar
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [main]
+    paths:
+      - "aegis-soar/**"
+      - ".github/workflows/aegis-soar.yml"
   pull_request:
-    branches: [ "main", "master" ]
+    paths:
+      - "aegis-soar/**"
+      - ".github/workflows/aegis-soar.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: aegis-soar
 
 jobs:
   build:
@@ -15,7 +25,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python 3.10
+    - name: Set up Python
       uses: actions/setup-python@v7
       with:
         python-version: "3.12"

@@ -1,12 +1,23 @@
-name: CI
+name: cinder
 
 on:
   push:
     branches: [main]
+    paths:
+      - "cinder/**"
+      - ".github/workflows/cinder.yml"
   pull_request:
+    paths:
+      - "cinder/**"
+      - ".github/workflows/cinder.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: cinder
 
 jobs:
   unit:

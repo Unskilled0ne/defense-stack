@@ -76,8 +76,8 @@ The forwarder:
 On Raspberry Pi OS Lite (64-bit), with `eth0` on the mirror port:
 
 ```bash
-git clone https://github.com/Unskilled0ne/pi4-ndr-sensor.git /opt/pi4-ndr-sensor
-cd /opt/pi4-ndr-sensor
+git clone https://github.com/Unskilled0ne/defense-stack.git
+cd defense-stack/pi4-ndr-sensor
 sudo ./deploy/install.sh
 ```
 

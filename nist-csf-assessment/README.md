@@ -111,8 +111,8 @@ Write a file in the same shape and pass it with `-d`:
 ## Run it
 
 ```bash
-git clone https://github.com/Unskilled0ne/nist-csf-assessment.git
-cd nist-csf-assessment
+git clone https://github.com/Unskilled0ne/defense-stack.git
+cd defense-stack/nist-csf-assessment
 python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 

@@ -1,13 +1,23 @@
-name: CI
+name: nist-csf-assessment
 
 on:
   push:
     branches: [main]
+    paths:
+      - "nist-csf-assessment/**"
+      - ".github/workflows/nist-csf-assessment.yml"
   pull_request:
-    branches: [main]
+    paths:
+      - "nist-csf-assessment/**"
+      - ".github/workflows/nist-csf-assessment.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: nist-csf-assessment
 
 jobs:
   assess:

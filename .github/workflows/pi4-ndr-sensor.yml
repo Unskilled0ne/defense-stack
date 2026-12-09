@@ -1,10 +1,23 @@
-name: Pi4 NDR Sensor CI
+name: pi4-ndr-sensor
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
+    paths:
+      - "pi4-ndr-sensor/**"
+      - ".github/workflows/pi4-ndr-sensor.yml"
   pull_request:
-    branches: [ "main" ]
+    paths:
+      - "pi4-ndr-sensor/**"
+      - ".github/workflows/pi4-ndr-sensor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: pi4-ndr-sensor
 
 jobs:
   test:

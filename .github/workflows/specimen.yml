@@ -1,12 +1,23 @@
-name: CI
+name: specimen
 
 on:
   push:
     branches: [main]
+    paths:
+      - "specimen/**"
+      - ".github/workflows/specimen.yml"
   pull_request:
+    paths:
+      - "specimen/**"
+      - ".github/workflows/specimen.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: specimen
 
 jobs:
   test:
