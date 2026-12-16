@@ -1,5 +1,5 @@
 # Runtime image. The BPF object is embedded in the static Go binary by bpf2go.
-FROM golang:1.25-trixie AS build
+FROM golang:1.27-trixie AS build
 RUN apt-get update && apt-get install -y --no-install-recommends clang llvm libbpf-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY go.mod go.sum ./
