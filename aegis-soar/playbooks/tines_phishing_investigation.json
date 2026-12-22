@@ -57,7 +57,7 @@
         "url": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
         "method": "POST",
         "payload": {
-          "text": "🚨 *SEV-1 Phishing Incident Automated Containment*: Revoked user sessions for {{ .Receive_Suspicious_Email_Alert.body.recipient_email }}. Malicious IOC: {{ .Receive_Suspicious_Email_Alert.body.extracted_urls[0] }}"
+          "text": "*SEV-1 Phishing Incident Automated Containment*: Revoked user sessions for {{ .Receive_Suspicious_Email_Alert.body.recipient_email }}. Malicious IOC: {{ .Receive_Suspicious_Email_Alert.body.extracted_urls[0] }}"
         }
       }
     }

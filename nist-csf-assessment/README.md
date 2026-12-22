@@ -1,22 +1,12 @@
 # nist-csf-assessment
 
-Scores an organisation against NIST CSF 2.0 from a JSON file of assessed
-subcategories, ranks the gaps by likelihood × impact, and writes the documents
-an assessment ends with: an executive briefing, a costed remediation roadmap
-(POA&M) and an ISO 27001 / DORA crosswalk. With `--evidence`, it reads the
-other tools' scan output and files each finding under the CSF subcategory it
-bears on, so a subcategory's rating is backed by real findings instead of a
-self-assessment alone.
+Scores an organisation against NIST CSF 2.0, ranks the gaps and plans the fixes.
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+It reads a JSON file with the current and target level of each control. It writes an executive summary, a remediation plan with costs, and a mapping to ISO 27001 and DORA.
 
-## The worked example
+## Example
 
-`data/apexfin_assessment.json` is a fictional case study: Apex Financial
-Technologies, a 210-person payment provider in scope for DORA, PCI DSS and
-GDPR. It assesses 9 of the 106 CSF 2.0 subcategories, at least one in each
-function, chosen as the ones a fintech auditor would look at first:
+The sample data describes Apex Financial Technologies, a fictional payment company with 210 people. It covers 9 of the 106 CSF subcategories. Risk is likelihood multiplied by impact.
 
 | Subcategory | Current | Target | Risk (L×I) |
 |---|---:|---:|---:|
@@ -30,36 +20,46 @@ function, chosen as the ones a fintech auditor would look at first:
 | PR.DS-01 Data at rest and in transit | 3.0 | 4.0 | 12 |
 | GV.OC-01 Mission and regulatory stakeholders | 2.5 | 3.5 | 9 |
 
-`./run_assessment.py` turns that into function-level scores (current 2.17,
-target 3.72 on the 1 to 4 tier scale), a €185,000 remediation plan across Q4
-2026 and Q1 2027, and the documents in `reports/`. Function scores are the
-mean of the assessed subcategories in that function, so with one or two
-subcategories each they describe this sample, not the whole function.
+The result is an average score of 2.17 against a target of 3.72, on a scale of 1 to 4, and a remediation plan of €185,000.
 
-CI regenerates `reports/` and fails if anything differs from what is
-committed, so the published documents always match the engine and data.
-
-## Evidence from the other tools
-
-A questionnaire records what an organisation says about itself. Point
-`--evidence` at a directory of the other tools' output and the assessment also
-reports what their scanners actually found, mapped to CSF subcategories:
+## Run
 
 ```bash
-./run_assessment.py --evidence sample_evidence
+git clone https://github.com/Unskilled0ne/defense-stack.git
+cd defense-stack/nist-csf-assessment
+python3 -m venv venv && . venv/bin/activate
+pip install -r requirements.txt
+
+./run_assessment.py                              # writes to reports/
+./run_assessment.py --evidence sample_evidence   # include results from security tools
+./run_assessment.py --serve                      # dashboard on 127.0.0.1:8081
+pytest
 ```
 
-| Tool | Output read | CSF subcategory | Why |
-|---|---|---|---|
-| cloudpath | escalation paths + hygiene findings | PR.AA-01 | an identity that can reach admin is a credential/access-right failure |
-| revenant | AD audit findings | PR.AA-01 | Kerberoast/AS-REP/ACL/DCSync/privilege are identity weaknesses |
-| revenant | `ldap_signing_not_enforced` | PR.DS-01 | unsigned binds leave auth traffic unprotected in transit |
-| appsec-gates | SARIF results | ID.RA-01 | each is an identified software vulnerability |
-| llm-redteam | probes that bypassed the guardrails | ID.RA-01 | an identified vulnerability of the AI application |
-| agent-breaker | attacks that succeeded | ID.RA-01 | an identified vulnerability of the AI application |
+| Report | For |
+|---|---|
+| `Executive_Briefing.md` | Management |
+| `POAM_Remediation_Roadmap.md` | Engineering teams |
+| `Compliance_Crosswalk.md` | Auditors |
+| `Evidence_Backed_Findings.md` | Results from security tools, with `--evidence` |
+| `assessment_summary.json` | Other tools |
 
-Each file comes from the tool's own CLI; the file names don't matter, the
-format is detected:
+`policies/` contains example policies for access control, incident response and supplier risk.
+
+## Evidence from tools
+
+`--evidence` reads a folder of scan results and links each finding to a control. A control with open findings is rated level 1 at most.
+
+| Tool | Findings | Control |
+|---|---|---|
+| cloudpath | Escalation paths and hygiene | PR.AA-01 |
+| revenant | Active Directory findings | PR.AA-01 |
+| revenant | Unsigned LDAP | PR.DS-01 |
+| appsec-gates | Code findings (SARIF) | ID.RA-01 |
+| llm-redteam-suite | Attacks that passed the guardrails | ID.RA-01 |
+| agent-breaker | Attacks that succeeded | ID.RA-01 |
+
+To create the files:
 
 ```bash
 python run_cloudpath.py --json evidence/cloudpath.json                 # cloudpath
@@ -69,19 +69,9 @@ python run_benchmark.py && cp reports/benchmark_results.json evidence/ # llm-red
 python run_agent_breaker.py --report-dir evidence                      # agent-breaker
 ```
 
-A subcategory with open findings against it cannot be read above Tier 1 on the
-strength of the questionnaire, so the report shows both the self-rated tier and
-the **substantiated** one. The mappings are this tool's auditor judgement (in
-`engine/evidence.py`), not an official NIST crosswalk; findings against
-subcategories the questionnaire does not cover are listed as gaps to add next
-time. Files it does not recognise are skipped. `sample_evidence/` holds one
-real-shaped output per tool; `pytest` checks the parsing and mapping.
-
-The extra deliverable is `reports/Evidence_Backed_Findings.md`.
-
 ## Assess your own organisation
 
-Write a file in the same shape and pass it with `-d`:
+Create a file in this format and run `./run_assessment.py -d my_assessment.json`.
 
 ```json
 {
@@ -104,53 +94,7 @@ Write a file in the same shape and pass it with `-d`:
 }
 ```
 
-```bash
-./run_assessment.py -d my_assessment.json
-```
+## Limits
 
-## Run it
-
-```bash
-git clone https://github.com/Unskilled0ne/defense-stack.git
-cd defense-stack/nist-csf-assessment
-python3 -m venv venv && . venv/bin/activate
-pip install -r requirements.txt
-
-./run_assessment.py                   # terminal summary and reports/
-./run_assessment.py --evidence sample_evidence   # also map tool findings to CSF
-./run_assessment.py --serve           # dashboard on 127.0.0.1:8081
-pytest                                # evidence parsing and mapping tests
-```
-
-## What it produces
-
-| File | For |
-|---|---|
-| `reports/Executive_Briefing.md` | board and CISO: posture, top risks, budget |
-| `reports/POAM_Remediation_Roadmap.md` | engineering: actions grouped by owner and quarter, with costs |
-| `reports/Compliance_Crosswalk.md` | auditors: each subcategory mapped to ISO 27001:2022 and DORA |
-| `reports/assessment_summary.json` | anything downstream |
-| `reports/Evidence_Backed_Findings.md` | with `--evidence`: tool findings mapped to CSF subcategories |
-
-`policies/` has three policies written for the example's top gaps: access
-control and identity (PR.AA), incident response with DORA reporting deadlines
-(RS.MA), and third-party risk (GV.SC).
-
-## Layout
-
-```
-run_assessment.py      CLI and dashboard server
-engine/analyzer.py     function scores, risk ranking, roadmap grouping
-engine/evidence.py     parse tool output, map findings to CSF subcategories
-engine/reporter.py     Markdown and JSON documents
-data/                  the example assessment and the six CSF 2.0 functions
-sample_evidence/       one real-shaped output per tool, for --evidence and tests
-policies/              policies for the example's top gaps
-reports/               generated documents
-static/index.html      dashboard
-tests/                 evidence parsing and mapping tests
-```
-
-## Author
-
-Vasilis Tsiamouras · [LinkedIn](https://www.linkedin.com/in/vasilis-tsiamouras/)
+- The sample covers only a few controls, so its scores do not describe a whole function.
+- The links between findings and controls are my own judgement, not an official NIST mapping.

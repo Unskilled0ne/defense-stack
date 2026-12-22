@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pi4-ndr top — Live Terminal Status & Telemetry Dashboard
+"""pi4-ndr top - Live Terminal Status & Telemetry Dashboard
 
 Connects to the local sensor health endpoint (:9100/health) or queries local state
 to display a real-time monitor for the Pi4 NDR Sensor daemon.
@@ -77,7 +77,7 @@ def render_dashboard(data: dict, health_url: str) -> None:
     sys.stdout.write(CLR_CLEAR)
 
     print(f"{CLR_BOLD}{CLR_CYAN}══════════════════════════════════════════════════════════════════════════════{CLR_RESET}")
-    print(f"{CLR_BOLD} 🛡️  Pi4-NDR-Sensor — Real-Time Telemetry Monitor{CLR_RESET}       (Ctrl+C to exit)")
+    print(f"{CLR_BOLD} Pi4-NDR-Sensor - Real-Time Telemetry Monitor{CLR_RESET}       (Ctrl+C to exit)")
     print(f"{CLR_BOLD}{CLR_CYAN}══════════════════════════════════════════════════════════════════════════════{CLR_RESET}")
 
     if not data:
@@ -100,7 +100,7 @@ def render_dashboard(data: dict, health_url: str) -> None:
     print(f"  Queue Buffer : {draw_bar(queue_depth, 5000)} ({queue_depth}/5000)")
 
     print(f"{CLR_GRAY}──────────────────────────────────────────────────────────────────────────────{CLR_RESET}")
-    print(f"{CLR_BOLD} 📊 Telemetry Metrics{CLR_RESET}")
+    print(f"{CLR_BOLD} Telemetry Metrics{CLR_RESET}")
 
     metrics = data.get("metrics", {})
     ev_read = metrics.get("events_read", 0)
@@ -115,7 +115,7 @@ def render_dashboard(data: dict, health_url: str) -> None:
     print(f"  Events Dropped    : {CLR_YELLOW if ev_drop > 0 else CLR_GRAY}{ev_drop:<12,}{CLR_RESET} Dispatch Errors  : {CLR_RED if disp_err > 0 else CLR_GRAY}{disp_err:<12,}{CLR_RESET}")
 
     print(f"{CLR_GRAY}──────────────────────────────────────────────────────────────────────────────{CLR_RESET}")
-    print(f"{CLR_BOLD} 🌐 Network Interface Traffic (Promiscuous SPAN Tap){CLR_RESET}")
+    print(f"{CLR_BOLD} Network Interface Traffic (Promiscuous SPAN Tap){CLR_RESET}")
 
     nic = data.get("nic_stats", {})
     rx_bytes = nic.get("rx_bytes", -1)

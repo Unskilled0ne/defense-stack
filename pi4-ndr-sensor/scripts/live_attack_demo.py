@@ -138,7 +138,7 @@ def main():
     args = parser.parse_args()
 
     print("=" * 78)
-    print(" 🛡️  Pi4-NDR-Sensor — Live Attack Ingestion & SOAR Dispatch")
+    print(" Pi4-NDR-Sensor - Live Attack Ingestion & SOAR Dispatch")
     print("=" * 78)
 
     active_url, mock_server = ensure_soar_endpoint(args.soar_url)
@@ -201,7 +201,7 @@ def main():
         }
 
         print("\n" + "=" * 78)
-        print(" 📊 Live Sensor Telemetry Dashboard (Snapshot)")
+        print(" Live Sensor Telemetry Dashboard (Snapshot)")
         print("=" * 78)
         render_dashboard(telemetry_data, health_url="http://127.0.0.1:9100/health")
 
