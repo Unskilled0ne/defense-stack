@@ -45,7 +45,7 @@ class IngestionServerHandler(BaseHTTPRequestHandler):
 
 def run_simulation():
     print("=" * 70)
-    print("🛡️  Pi4-NDR-Sensor — End-to-End Attack & Detection Simulation")
+    print("Pi4-NDR-Sensor - End-to-End Attack & Detection Simulation")
     print("=" * 70)
 
     with tempfile.TemporaryDirectory() as tmp_dir:

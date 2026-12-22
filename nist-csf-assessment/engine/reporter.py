@@ -107,7 +107,7 @@ Target:  [██████████████████░░] Tier 3.7
 | :---: | :--- | :---: | :---: | :---: | :---: |
 """
         for fn_code, data in fns.items():
-            status = "⚠️ Action Required" if data["gap"] >= 1.5 else "⚡ Moderate Gap"
+            status = "Action Required" if data["gap"] >= 1.5 else "Moderate Gap"
             md += f"| **{fn_code}** | {data['name']} | **{data['current_tier']}** | **{data['target_tier']}** | +{data['gap']} | {status} |\n"
 
         md += f"""

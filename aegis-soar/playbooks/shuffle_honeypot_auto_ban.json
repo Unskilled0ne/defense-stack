@@ -45,7 +45,7 @@
       "app_name": "Slack",
       "parameters": [
         {"name": "channel", "value": "#soc-defense"},
-        {"name": "message", "value": "🛡️ *Automated IP Ban*: Hostile attacker `$node_webhook.attacker_ip` auto-isolated after brute-force on honeypot."}
+        {"name": "message", "value": "*Automated IP Ban*: Hostile attacker `$node_webhook.attacker_ip` auto-isolated after brute-force on honeypot."}
       ]
     }
   ]

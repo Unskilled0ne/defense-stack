@@ -11,7 +11,7 @@ echo "# IOC Blocklist - Auto-updated $(date -u +%Y-%m-%dT%H:%M:%SZ)" > "${TMP_FI
 curl -sS --max-time 30 "https://feodotracker.abuse.ch/downloads/ipblocklist.txt" 2>/dev/null \
     | grep -v "^#" | grep -v "^$" >> "${TMP_FILE}" || true
 
-# URLhaus (malware URLs — extract domains)
+# URLhaus (malware URLs - extract domains)
 curl -sS --max-time 30 "https://urlhaus.abuse.ch/downloads/text/" 2>/dev/null \
     | grep -v "^#" | grep -v "^$" | sed 's|https\?://||;s|/.*||' | sort -u >> "${TMP_FILE}" || true
 

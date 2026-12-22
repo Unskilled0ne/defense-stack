@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pi4-ndr-sensor"
 version = "1.1.0"
-description = "Lightweight NDR sensor for Raspberry Pi 4 — Suricata + Zeek log forwarder"
+description = "Lightweight NDR sensor for Raspberry Pi 4 - Suricata + Zeek log forwarder"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [

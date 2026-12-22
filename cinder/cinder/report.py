@@ -8,8 +8,6 @@ from . import __version__
 from .model import SEVERITIES, Finding
 from .timeline import iso
 
-ICON = {"critical": "🟥", "high": "🟧", "medium": "🟨", "low": "🟦", "info": "⬜"}
-
 
 def _md(text: str) -> str:
     return text.replace("|", "\\|").replace("`", "'")
@@ -37,7 +35,7 @@ def write_markdown(
     if timeline_rows is not None:
         lines.append(f"- Timeline: {timeline_rows} events in `timeline.csv`")
     lines += ["", "## Summary", "", "| Severity | Findings |", "| --- | ---: |"]
-    lines += [f"| {ICON[s]} {s} | {counts.get(s, 0)} |" for s in SEVERITIES]
+    lines += [f"| {s} | {counts.get(s, 0)} |" for s in SEVERITIES]
     if techniques:
         lines += ["", "## ATT&CK techniques observed", "", "| Technique | Findings |", "| --- | ---: |"]
         lines += [
@@ -49,7 +47,7 @@ def write_markdown(
         lines.append("Nothing found.")
     for f in findings:
         where = f"`{f.path}`" + (f":{f.line}" if f.line else "") if f.path else ""
-        lines.append(f"### {ICON[f.severity]} {f.title}")
+        lines.append(f"### {f.title}")
         lines.append("")
         lines.append(f"`{f.rule}` · {f.severity} · {', '.join(f.techniques)}" + (f" · {where}" if where else ""))
         if f.evidence:

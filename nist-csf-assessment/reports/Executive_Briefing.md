@@ -29,12 +29,12 @@ Target:  [██████████████████░░] Tier 3.7
 
 | Function Code | Core Function Name | Current Tier | Target Tier | Maturity Gap | Status |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **GV** | GOVERN | **2.0** | **3.5** | +1.5 | ⚠️ Action Required |
-| **ID** | IDENTIFY | **2.25** | **3.75** | +1.5 | ⚠️ Action Required |
-| **PR** | PROTECT | **2.5** | **4.0** | +1.5 | ⚠️ Action Required |
-| **DE** | DETECT | **2.0** | **3.5** | +1.5 | ⚠️ Action Required |
-| **RS** | RESPOND | **1.5** | **3.5** | +2.0 | ⚠️ Action Required |
-| **RC** | RECOVER | **2.5** | **4.0** | +1.5 | ⚠️ Action Required |
+| **GV** | GOVERN | **2.0** | **3.5** | +1.5 | Action Required |
+| **ID** | IDENTIFY | **2.25** | **3.75** | +1.5 | Action Required |
+| **PR** | PROTECT | **2.5** | **4.0** | +1.5 | Action Required |
+| **DE** | DETECT | **2.0** | **3.5** | +1.5 | Action Required |
+| **RS** | RESPOND | **1.5** | **3.5** | +2.0 | Action Required |
+| **RC** | RECOVER | **2.5** | **4.0** | +1.5 | Action Required |
 
 ---
 
