@@ -1,6 +1,6 @@
 paramiko>=5.1.0
 fastapi>=0.168.5
-uvicorn>=0.56.0
+uvicorn>=0.58.0
 pyyaml>=6.0.5
 requests>=2.34.2
 urllib3>=2.8.1
